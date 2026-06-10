@@ -1,0 +1,39 @@
+<div class="table-container">
+  <h1 class="text-center">
+    Welcome to {{ title }}!
+  </h1>
+  <table class="text-center">
+    <thead>
+      <tr>
+        <th>
+          First Name
+        </th>
+        <th>
+          Last Name
+        </th>
+        <th>
+          Age
+        </th>
+        <th>
+          Designation
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+        @for (employee of employees; track employee.first_name) {
+        <tr>
+          <td>{{ employee.first_name }}</td>
+          <td>{{ employee.last_name }}</td>
+          <td>{{ employee.age }}</td>
+          <td>{{ employee.designation }}</td>
+        </tr>
+      } @empty {
+        <!-- This block is shown if the employees array is empty -->
+        <tr>
+          <td colspan="4">No employee data found.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
